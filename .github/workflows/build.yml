@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore FocusScroll.sln
+
+      - name: Build
+        run: dotnet build FocusScroll.sln -c Release --no-restore
+
+      - name: Publish
+        run: dotnet publish FocusScroll.csproj -c Release --no-build --self-contained false -o artifacts/FocusScroll
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FocusScroll-windows
+          path: artifacts/FocusScroll
+          if-no-files-found: error

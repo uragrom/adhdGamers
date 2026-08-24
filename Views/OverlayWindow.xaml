@@ -1,0 +1,89 @@
+<Window x:Class="FocusScroll.Views.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        xmlns:loc="clr-namespace:FocusScroll.Localization"
+        Title="{x:Static loc:Strings.AppName}" Width="772" Height="780" MinWidth="420" MinHeight="500"
+        WindowStyle="None" ResizeMode="CanResizeWithGrip" Background="#0B0C0F"
+        ShowInTaskbar="False" Topmost="True" Visibility="Hidden">
+    <Window.Resources>
+        <Style x:Key="OverlayButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#E9EAF0"/>
+            <Setter Property="Background" Value="#242832"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Margin" Value="3,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#353B49"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.72"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border Background="#0B0C0F" BorderBrush="#303440" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="52"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="28"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#15181F" BorderBrush="#292D37" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                        <Border Width="28" Height="28" Background="#7C5CFC" CornerRadius="9" Margin="0,0,10,0">
+                            <TextBlock Text="F" Foreground="White" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{x:Static loc:Strings.AppName}" Foreground="#F4F4F7" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBlock Text="{x:Static loc:Strings.ShortFormBrowser}" Foreground="#858A97" FontSize="10" Margin="0,1,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,9,0">
+                        <Button Style="{StaticResource OverlayButton}" ToolTip="{x:Static loc:Strings.Back}" Click="Back_Click">←</Button>
+                        <Button Style="{StaticResource OverlayButton}" ToolTip="{x:Static loc:Strings.Forward}" Click="Forward_Click">→</Button>
+                        <Button Style="{StaticResource OverlayButton}" ToolTip="{x:Static loc:Strings.Home}" Click="Home_Click" Content="{x:Static loc:Strings.Home}"/>
+                        <Button Style="{StaticResource OverlayButton}" ToolTip="{x:Static loc:Strings.Reload}" Click="Reload_Click" Content="{x:Static loc:Strings.Reload}"/>
+                        <Button Style="{StaticResource OverlayButton}" ToolTip="{x:Static loc:Strings.Mute}" Click="Mute_Click" Content="{x:Static loc:Strings.Sound}"/>
+                        <Button Style="{StaticResource OverlayButton}" ToolTip="{x:Static loc:Strings.Settings}" Click="Settings_Click" Content="{x:Static loc:Strings.Settings}"/>
+                        <Button Style="{StaticResource OverlayButton}" ToolTip="{x:Static loc:Strings.HideTip}" Click="Hide_Click" Background="#A63E4A" Content="{x:Static loc:Strings.Hide}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" Background="#08090B">
+                <wv2:WebView2 x:Name="Browser" DefaultBackgroundColor="#08090B"/>
+                <Border x:Name="WebViewError" Background="#E6111318" Visibility="Collapsed" Padding="24">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static loc:Strings.WebViewMissing}" Foreground="White" FontSize="20" FontWeight="SemiBold" TextAlignment="Center"/>
+                        <TextBlock Text="{x:Static loc:Strings.WebViewMissingBody}" Foreground="#B7BBC5" TextWrapping="Wrap" TextAlignment="Center" Margin="0,12"/>
+                        <Button Content="{x:Static loc:Strings.OpenDownloadPage}" HorizontalAlignment="Center" Click="RuntimeDownload_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="2" Background="#15181F" BorderBrush="#292D37" BorderThickness="0,1,0,0" Padding="10,4">
+                <Grid>
+                    <TextBlock Text="{Binding Status}" Foreground="#858A97" FontSize="10" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Border x:Name="ModeIndicator" Background="#2D244E" BorderBrush="#6650C7" BorderThickness="1" CornerRadius="8" Padding="9,2" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding Mode}" Foreground="#DAD3FF" FontSize="9" FontWeight="Bold"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

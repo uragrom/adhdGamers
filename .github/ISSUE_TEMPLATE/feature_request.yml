@@ -1,0 +1,24 @@
+name: Предложить улучшение
+description: Идея для FocusScroll
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему решит улучшение?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Безопасность
+      options:
+        - label: Решение не требует внедрения в игру, драйверов, чтения памяти или глобальной записи клавиш.
+          required: true

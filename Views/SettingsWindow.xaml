@@ -1,0 +1,295 @@
+<Window x:Class="FocusScroll.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:FocusScroll.Localization"
+        Title="{x:Static loc:Strings.SettingsWindowTitle}" Width="960" Height="720" MinWidth="840" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="#0B0D12" Foreground="#F5F6FA"
+        FontFamily="Segoe UI" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="SettingsTab" TargetType="TabItem">
+            <Setter Property="Foreground" Value="#A7ACB9"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Width" Value="210"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="TabSurface" Background="Transparent" CornerRadius="10" Padding="15,11">
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabSurface" Property="Background" Value="#20242D"/><Setter Property="Foreground" Value="#E6E8EE"/></Trigger>
+                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="TabSurface" Property="Background" Value="#2C2550"/><Setter Property="Foreground" Value="#E6E0FF"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="#171A21"/>
+            <Setter Property="BorderBrush" Value="#292E39"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="13"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+        <Style x:Key="PageTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#F7F7FA"/>
+        </Style>
+        <Style x:Key="PageDescription" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#9DA2AF"/><Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,5,0,20"/>
+        </Style>
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#ECEEF4"/><Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#9096A4"/><Setter Property="FontSize" Value="12"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="18"/>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#B8BCC7"/><Setter Property="FontSize" Value="12"/><Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="MinHeight" Value="36"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Margin" Value="0,0,0,2"/>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#F2F3F7"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="11,9"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemSurface" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}" Margin="3,1">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#343A48"/></Trigger>
+                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#4B3D82"/><Setter Property="Foreground" Value="White"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="Foreground" Value="#F2F3F7"/>
+            <Setter Property="Background" Value="#222630"/>
+            <Setter Property="BorderBrush" Value="#3A404D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="DropDownToggle" Focusable="False" ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="ComboSurface" Background="#222630" BorderBrush="#3A404D" BorderThickness="1" CornerRadius="8">
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="36"/></Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1" Data="M 0 0 L 5 5 L 10 0" Stroke="#AEB3C0" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ComboSurface" Property="BorderBrush" Value="#6F5CCD"/><Setter TargetName="ComboSurface" Property="Background" Value="#282C37"/></Trigger>
+                                            <Trigger Property="IsChecked" Value="True"><Setter TargetName="ComboSurface" Property="BorderBrush" Value="#8069EA"/></Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" Margin="12,0,40,0" VerticalAlignment="Center"/>
+                            <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                                <Border Background="#20242D" BorderBrush="#424957" BorderThickness="1" CornerRadius="9" Margin="0,4,0,0" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="290">
+                                    <ScrollViewer Margin="3" VerticalScrollBarVisibility="Auto"><StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#7558E8"/><Setter Property="Padding" Value="18,10"/><Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#282D37"/><Setter Property="Padding" Value="15,9"/>
+        </Style>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,7"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="84"/><RowDefinition Height="*"/><RowDefinition Height="64"/></Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#11141A" BorderBrush="#282C35" BorderThickness="0,0,0,1">
+            <Grid Margin="24,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Border Width="42" Height="42" CornerRadius="13" Background="#7558E8" VerticalAlignment="Center">
+                    <TextBlock Text="F" FontSize="21" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <TextBlock Text="{x:Static loc:Strings.SettingsHeader}" FontSize="21" FontWeight="SemiBold"/>
+                    <TextBlock Text="{x:Static loc:Strings.SettingsSubtitle}" Foreground="#9298A5" FontSize="12" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="2" Background="#172820" BorderBrush="#285B41" BorderThickness="1" CornerRadius="10" Padding="12,7" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Static loc:Strings.LocalOnly}" Foreground="#82D4A5" FontSize="11" FontWeight="SemiBold"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="238"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Background="#101218" BorderBrush="#262A33" BorderThickness="0,0,1,0"/>
+
+            <TabControl Grid.ColumnSpan="2" TabStripPlacement="Left" Background="Transparent" BorderThickness="0" Padding="14,16,20,16">
+                <TabItem Header="{x:Static loc:Strings.General}" Style="{StaticResource SettingsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,2,4,20" MaxWidth="650">
+                        <TextBlock Text="{x:Static loc:Strings.GeneralTitle}" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="{x:Static loc:Strings.GeneralDescription}" Style="{StaticResource PageDescription}"/>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <TextBlock Text="{x:Static loc:Strings.General}" Style="{StaticResource CardTitle}"/>
+                            <CheckBox x:Name="StartMinimizedBox" Content="{x:Static loc:Strings.StartMinimized}" Click="ControlChanged"/>
+                            <CheckBox x:Name="StartWithWindowsBox" Content="{x:Static loc:Strings.StartWithWindows}" Click="ControlChanged"/>
+                            <CheckBox x:Name="MinimizeToTrayBox" Content="{x:Static loc:Strings.CloseToTray}" Click="ControlChanged"/>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}" Background="#19172A" BorderBrush="#3A3268"><StackPanel>
+                            <TextBlock Text="{x:Static loc:Strings.QuickControls}" Style="{StaticResource CardTitle}"/>
+                            <TextBlock Text="{x:Static loc:Strings.QuickControlsBody}" Style="{StaticResource Hint}" Foreground="#C5BDF0" LineHeight="22"/>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <TextBlock Text="{x:Static loc:Strings.Safety}" Style="{StaticResource CardTitle}"/>
+                            <TextBlock Text="{x:Static loc:Strings.SafetyBody}" Style="{StaticResource Hint}"/>
+                        </StackPanel></Border>
+                    </StackPanel></ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static loc:Strings.Appearance}" Style="{StaticResource SettingsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,2,4,20" MaxWidth="650">
+                        <TextBlock Text="{x:Static loc:Strings.AppearanceTitle}" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="{x:Static loc:Strings.AppearanceDescription}" Style="{StaticResource PageDescription}"/>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <TextBlock Text="{x:Static loc:Strings.WindowSize}" Style="{StaticResource CardTitle}"/>
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <StackPanel><TextBlock Text="{x:Static loc:Strings.Width}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="WidthBox" LostFocus="ControlLostFocus"/></StackPanel>
+                                <StackPanel Grid.Column="2"><TextBlock Text="{x:Static loc:Strings.Height}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="HeightBox" LostFocus="ControlLostFocus"/></StackPanel>
+                            </Grid>
+                            <TextBlock Text="{x:Static loc:Strings.Opacity}" Style="{StaticResource FieldLabel}" Margin="0,16,0,2"/>
+                            <Slider x:Name="OpacitySlider" Minimum="30" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="SliderChanged"/>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <TextBlock Text="{x:Static loc:Strings.Position}" Style="{StaticResource CardTitle}"/>
+                            <TextBlock Text="{x:Static loc:Strings.Side}" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="SideBox" SelectionChanged="SelectionChanged"><ComboBoxItem Tag="Right" Content="{x:Static loc:Strings.Right}"/><ComboBoxItem Tag="Left" Content="{x:Static loc:Strings.Left}"/></ComboBox>
+                            <CheckBox x:Name="CenterVerticallyBox" Content="{x:Static loc:Strings.CenterVertically}" Click="ControlChanged"/>
+                            <CheckBox x:Name="RememberPositionBox" Content="{x:Static loc:Strings.RememberPosition}" Click="ControlChanged"/>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <TextBlock Text="{x:Static loc:Strings.Animation}" Style="{StaticResource CardTitle}"/>
+                            <CheckBox x:Name="AnimationsBox" Content="{x:Static loc:Strings.SlideAnimation}" Click="ControlChanged"/>
+                            <TextBlock Text="{x:Static loc:Strings.AnimationDuration}" Style="{StaticResource FieldLabel}" Margin="0,8,0,5"/><TextBox x:Name="AnimationDurationBox" Width="180" HorizontalAlignment="Left" LostFocus="ControlLostFocus"/>
+                        </StackPanel></Border>
+                    </StackPanel></ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static loc:Strings.Hotkeys}" Style="{StaticResource SettingsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,2,4,20" MaxWidth="650">
+                        <TextBlock Text="{x:Static loc:Strings.HotkeysTitle}" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="{x:Static loc:Strings.HotkeysDescription}" Style="{StaticResource PageDescription}"/>
+                        <Border Style="{StaticResource Card}" Background="#19172A" BorderBrush="#3A3268"><TextBlock Text="{x:Static loc:Strings.BindingFormatHint}" Style="{StaticResource Hint}" Foreground="#C5BDF0"/></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <UniformGrid Columns="2">
+                                <StackPanel Margin="0,0,8,12"><TextBlock Text="{x:Static loc:Strings.ShowHide}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="ToggleHotkeyBox"/></StackPanel>
+                                <StackPanel Margin="8,0,0,12"><TextBlock Text="{x:Static loc:Strings.NextVideo}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="NextHotkeyBox"/></StackPanel>
+                                <StackPanel Margin="0,0,8,12"><TextBlock Text="{x:Static loc:Strings.PreviousVideo}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PreviousHotkeyBox"/></StackPanel>
+                                <StackPanel Margin="8,0,0,12"><TextBlock Text="{x:Static loc:Strings.PlayPause}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PauseHotkeyBox"/></StackPanel>
+                                <StackPanel Margin="0,0,8,12"><TextBlock Text="{x:Static loc:Strings.Mute}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="MuteHotkeyBox"/></StackPanel>
+                                <StackPanel Margin="8,0,0,12"><TextBlock Text="{x:Static loc:Strings.BackgroundInteractive}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="InteractionHotkeyBox"/></StackPanel>
+                                <StackPanel Margin="0,0,8,12"><TextBlock Text="{x:Static loc:Strings.FocusOverlay}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="FocusHotkeyBox"/></StackPanel>
+                                <StackPanel Margin="8,0,0,12"><TextBlock Text="{x:Static loc:Strings.Reload}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="ReloadHotkeyBox"/></StackPanel>
+                            </UniformGrid>
+                            <StackPanel Orientation="Horizontal"><Button Content="{x:Static loc:Strings.ApplyHotkeys}" Style="{StaticResource PrimaryButton}" Click="ApplyHotkeys_Click"/><Button Content="{x:Static loc:Strings.ResetDefaults}" Style="{StaticResource SecondaryButton}" Click="ResetHotkeys_Click"/></StackPanel>
+                            <TextBlock x:Name="HotkeyStatus" Foreground="#FFBC70" TextWrapping="Wrap" Margin="3,10,0,0"/>
+                        </StackPanel></Border>
+                    </StackPanel></ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static loc:Strings.Behavior}" Style="{StaticResource SettingsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,2,4,20" MaxWidth="650">
+                        <TextBlock Text="{x:Static loc:Strings.BehaviorTitle}" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="{x:Static loc:Strings.BehaviorDescription}" Style="{StaticResource PageDescription}"/>
+                        <Border Style="{StaticResource Card}" Background="#172820" BorderBrush="#285B41"><StackPanel>
+                            <CheckBox x:Name="BackgroundOnlyBox" Content="{x:Static loc:Strings.BackgroundOnly}" Foreground="#D5F3E1" FontWeight="SemiBold" Click="ControlChanged"/>
+                            <TextBlock Text="{x:Static loc:Strings.BackgroundOnlyHint}" Style="{StaticResource Hint}" Margin="22,3,0,0" Foreground="#8CCCA7"/>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <CheckBox x:Name="AlwaysOnTopBox" Content="{x:Static loc:Strings.AlwaysOnTop}" Click="ControlChanged"/>
+                            <CheckBox x:Name="RestoreFocusBox" Content="{x:Static loc:Strings.RestoreFocus}" Click="ControlChanged"/>
+                            <CheckBox x:Name="PauseHiddenBox" Content="{x:Static loc:Strings.PauseWhenHidden}" Click="ControlChanged"/>
+                            <CheckBox x:Name="MuteHiddenBox" Content="{x:Static loc:Strings.MuteWhenHidden}" Click="ControlChanged"/>
+                            <CheckBox x:Name="UnmuteShownBox" Content="{x:Static loc:Strings.UnmuteWhenShown}" Click="ControlChanged"/>
+                            <CheckBox x:Name="HideTaskbarBox" Content="{x:Static loc:Strings.HideTaskbar}" Click="ControlChanged"/>
+                            <CheckBox x:Name="HideAltTabBox" Content="{x:Static loc:Strings.HideAltTab}" Click="ControlChanged"/>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{x:Static loc:Strings.Monitor}" Style="{StaticResource CardTitle}"/>
+                            <ComboBox x:Name="MonitorModeBox" SelectionChanged="SelectionChanged"><ComboBoxItem Tag="ActiveApplication" Content="{x:Static loc:Strings.ActiveApplication}"/><ComboBoxItem Tag="Primary" Content="{x:Static loc:Strings.Primary}"/><ComboBoxItem Tag="Preferred" Content="{x:Static loc:Strings.Preferred}"/></ComboBox>
+                        </StackPanel></Border>
+                    </StackPanel></ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static loc:Strings.Content}" Style="{StaticResource SettingsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,2,4,20" MaxWidth="650">
+                        <TextBlock Text="{x:Static loc:Strings.ContentTitle}" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="{x:Static loc:Strings.ContentDescription}" Style="{StaticResource PageDescription}"/>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <TextBlock Text="{x:Static loc:Strings.Provider}" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="ProviderBox"><ComboBoxItem Tag="TikTok" Content="TikTok"/><ComboBoxItem Tag="YouTube Shorts" Content="YouTube Shorts"/><ComboBoxItem Tag="Custom URL" Content="{x:Static loc:Strings.CustomUrl}"/></ComboBox>
+                            <TextBlock Text="{x:Static loc:Strings.CustomUrl}" Style="{StaticResource FieldLabel}" Margin="0,15,0,5"/><TextBox x:Name="CustomUrlBox" ToolTip="{x:Static loc:Strings.CustomUrlHint}"/>
+                            <Button Content="{x:Static loc:Strings.OpenProvider}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,14,0,0" Click="OpenProvider_Click"/>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}" Background="#151D29" BorderBrush="#29405F"><TextBlock Text="{x:Static loc:Strings.CredentialsHint}" Style="{StaticResource Hint}" Foreground="#A9C4E7"/></Border>
+                    </StackPanel></ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static loc:Strings.Audio}" Style="{StaticResource SettingsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,2,4,20" MaxWidth="650">
+                        <TextBlock Text="{x:Static loc:Strings.AudioTitle}" Style="{StaticResource PageTitle}"/><TextBlock Text="{x:Static loc:Strings.AudioDescription}" Style="{StaticResource PageDescription}"/>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <CheckBox x:Name="MutedBox" Content="{x:Static loc:Strings.Muted}" Click="ControlChanged"/>
+                            <TextBlock Text="{x:Static loc:Strings.Volume}" Style="{StaticResource CardTitle}" Margin="0,14,0,6"/><Slider x:Name="VolumeSlider" Minimum="0" Maximum="100" TickFrequency="5" ValueChanged="SliderChanged"/>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}" Background="#172820" BorderBrush="#285B41"><TextBlock Text="{x:Static loc:Strings.AudioHint}" Style="{StaticResource Hint}" Foreground="#8CCCA7"/></Border>
+                    </StackPanel></ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static loc:Strings.Advanced}" Style="{StaticResource SettingsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,2,4,20" MaxWidth="650">
+                        <TextBlock Text="{x:Static loc:Strings.AdvancedTitle}" Style="{StaticResource PageTitle}"/><TextBlock Text="{x:Static loc:Strings.AdvancedDescription}" Style="{StaticResource PageDescription}"/>
+                        <Border Style="{StaticResource Card}"><StackPanel>
+                            <CheckBox x:Name="ClickThroughBox" Content="{x:Static loc:Strings.ClickThrough}" Click="ControlChanged"/>
+                            <CheckBox x:Name="ModeIndicatorBox" Content="{x:Static loc:Strings.ShowIndicator}" Click="ControlChanged"/>
+                            <Grid Margin="0,14,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <StackPanel><TextBlock Text="{x:Static loc:Strings.HorizontalOffset}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="OffsetXBox" LostFocus="ControlLostFocus"/></StackPanel>
+                                <StackPanel Grid.Column="2"><TextBlock Text="{x:Static loc:Strings.VerticalOffset}" Style="{StaticResource FieldLabel}"/><TextBox x:Name="OffsetYBox" LostFocus="ControlLostFocus"/></StackPanel>
+                            </Grid>
+                        </StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{x:Static loc:Strings.Safety}" Style="{StaticResource CardTitle}"/><TextBlock Text="{x:Static loc:Strings.SecurityHint}" Style="{StaticResource Hint}"/></StackPanel></Border>
+                    </StackPanel></ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static loc:Strings.About}" Style="{StaticResource SettingsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,2,4,20" MaxWidth="650">
+                        <TextBlock Text="{x:Static loc:Strings.AboutTitle}" Style="{StaticResource PageTitle}"/><TextBlock Text="{x:Static loc:Strings.AboutSubtitle}" Style="{StaticResource PageDescription}"/>
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="{x:Static loc:Strings.Privacy}" Style="{StaticResource CardTitle}"/><TextBlock Text="{x:Static loc:Strings.PrivacyBody}" Style="{StaticResource Hint}"/></StackPanel></Border>
+                        <Border Style="{StaticResource Card}" Background="#2B2118" BorderBrush="#5F4329"><TextBlock Text="{x:Static loc:Strings.FullscreenWarning}" Style="{StaticResource Hint}" Foreground="#EBC28D"/></Border>
+                    </StackPanel></ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#11141A" BorderBrush="#282C35" BorderThickness="0,1,0,0">
+            <Grid Margin="24,0"><TextBlock x:Name="SaveStatus" Text="{x:Static loc:Strings.SavedLocally}" Foreground="#858B98" VerticalAlignment="Center"/>
+                <Button Content="{x:Static loc:Strings.Done}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Done_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
